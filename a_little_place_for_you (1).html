@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eee7d9">
+<title>A Little Place for You</title>
+<style>
+:root{--paper:#f1eadf;--card:#fbf8f1;--ink:#44382f;--muted:#8b7b6d;--line:#d9cbbb;--rose:#b68178;--sage:#8c927c;--shadow:0 12px 30px #55432a12}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E")}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{width:min(1050px,92%);margin:auto}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);gap:15px}
+.brand{font:700 .76rem Arial,sans-serif;letter-spacing:.17em;text-transform:uppercase}nav a{font: .75rem Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--muted);margin-left:17px}
+.hero{min-height:65vh;display:grid;place-items:center;text-align:center;padding:65px 12px}
+.kicker,.eyebrow,.meta{font: .68rem Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(3.4rem,10vw,7.5rem);font-weight:400;line-height:.87;letter-spacing:-.065em;margin:25px 0}
+.hero p{font-style:italic;color:var(--muted);font-size:1.08rem}.stamp{display:inline-block;border:1px solid var(--rose);color:var(--rose);padding:8px 13px;transform:rotate(-4deg);font: .65rem Arial,sans-serif;letter-spacing:.17em;text-transform:uppercase;margin-top:28px}
+.section{padding:62px 0;border-top:1px solid var(--line)}.head{display:flex;gap:13px;align-items:baseline;margin-bottom:25px}.num{font: .7rem Arial,sans-serif;color:var(--rose);letter-spacing:.16em}h2{font-size:clamp(2rem,5vw,3.3rem);font-weight:400;letter-spacing:-.04em;margin:0}.intro{max-width:650px;line-height:1.85;color:#6d5e52}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:25px 0}
+.btn{border:1px solid var(--line);background:transparent;color:var(--ink);padding:11px 15px;font: .7rem Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}.btn.primary{background:var(--ink);color:#fffaf1;border-color:var(--ink)}.btn:hover{transform:translateY(-1px)}
+.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:transparent;color:var(--muted);padding:8px 11px;font: .67rem Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}.filter.active{background:#e5d9ca;color:var(--ink);border-color:#c8b6a3}
+.entries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px}.entry{background:var(--card);padding:25px;box-shadow:var(--shadow);position:relative;min-width:0}.entry:before{content:"";position:absolute;top:-7px;left:40%;width:75px;height:17px;background:#c9a99a70;transform:rotate(-2deg)}
+.entry h3{font-size:1.55rem;font-weight:400;margin:12px 0}.entry p{white-space:pre-wrap;line-height:1.8;color:#68594d;margin:0}.entry img{width:100%;max-height:250px;object-fit:cover;margin:16px 0}.entry-actions{display:flex;gap:8px;margin-top:20px}.entry-actions button{font: .65rem Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;border:0;background:none;color:var(--muted);padding:5px 0;margin-right:12px}
+.empty{border:1px dashed #cbbba9;padding:40px 20px;text-align:center;color:var(--muted);grid-column:1/-1;font-style:italic}
+.panel{background:var(--card);padding:clamp(20px,4vw,38px);box-shadow:var(--shadow);max-width:780px;margin:25px auto}
+label{display:block;font: .67rem Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
+input,textarea,select{width:100%;border:1px solid var(--line);background:#fffdf8;padding:12px;color:var(--ink);outline:none;border-radius:0}textarea{min-height:180px;resize:vertical;line-height:1.7}input:focus,textarea:focus,select:focus{border-color:var(--rose)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:15px}.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.note{font-style:italic;color:var(--muted);font-size:.85rem;line-height:1.6}
+footer{text-align:center;padding:70px 10px 85px;color:var(--muted);font-style:italic}footer span{color:var(--rose)}
+#editor{display:none}#editor.show{display:block}.smallprint{font: .65rem Arial,sans-serif;color:var(--muted);line-height:1.6;margin-top:15px}
+@media(max-width:650px){nav{align-items:flex-start;flex-direction:column}nav a{margin:0 13px 0 0}.entries{grid-template-columns:1fr}.row{grid-template-columns:1fr}.hero{min-height:56vh}.section{padding:48px 0}}
+</style>
+</head>
+<body><div class="wrap">
+<nav><div class="brand">A little place for you</div><div><a href="#journal">Journal</a><a href="#about">About this place</a><a href="#write">Write</a></div></nav>
+<header class="hero"><div><div class="kicker">a collection of things I couldn't say</div><h1>A Little<br><i>Place for You.</i></h1><p>Some memories deserve a quiet place to stay.</p><div class="stamp">A memory book · Est. 2026</div></div></header>
+<section class="section" id="about"><div class="head"><span class="num">01 /</span><h2>A quiet corner</h2></div><p class="intro">This is a little journal for memories, unsent letters, passing thoughts, and quiet wishes. It doesn't have to be finished. You can always come back and write another page. <i>Take what you need from these pages; leave the rest in peace.</i></p></section>
+<section class="section" id="journal"><div class="head"><span class="num">02 /</span><h2>Pages from my journal</h2></div><p class="intro">Every entry is another page. Some are letters, some are memories, and some are just thoughts from an ordinary day.</p>
+<div class="toolbar"><div class="filters" id="filters"><button class="filter active" data-filter="All">All pages</button><button class="filter" data-filter="Letters">Letters</button><button class="filter" data-filter="Memories">Memories</button><button class="filter" data-filter="Thoughts">Thoughts</button><button class="filter" data-filter="Prayers">Prayers</button></div><button class="btn primary" id="newEntry">＋ New page</button></div>
+<div class="entries" id="entries"></div></section>
+<section class="section" id="write"><div class="head"><span class="num">03 /</span><h2>Leave a new page</h2></div><p class="intro">Whenever words find their way to you, there's room for them here.</p>
+<div class="panel" id="editor"><form id="entryForm">
+<input type="hidden" id="entryId">
+<div class="row"><div><label for="title">Title / Judul</label><input id="title" maxlength="90" placeholder="A thought I couldn't keep..." required></div><div><label for="category">Category / Kategori</label><select id="category"><option>Letters</option><option>Memories</option><option>Thoughts</option><option>Prayers</option></select></div></div>
+<label for="bodyText">Your words / Tulisanmu</label><textarea id="bodyText" placeholder="Write whatever you need to say..." required></textarea>
+<label for="photo">A photo (optional) / Foto</label><input id="photo" type="file" accept="image/*">
+<p class="note">A small reminder: this first version saves entries in this browser on this device. Photos are stored locally too.</p>
+<div class="form-actions"><button class="btn primary" type="submit">Save this page</button><button class="btn" type="button" id="cancel">Cancel</button></div></form></div>
+<p class="smallprint">LOCAL JOURNAL PREVIEW · Your entries are not uploaded or shared. To make this a genuinely public website with private writing access, it needs hosting, an authenticated owner account, and an online database.</p>
+</section>
+<footer><div>For the things that remain, and the things we learn to release.</div><p><span>♡</span></p><small>Made of memories · A Little Place for You</small></footer>
+</div>
+<script>
+const KEY='little-place-journal-v1';
+let entries=JSON.parse(localStorage.getItem(KEY)||'[]'), activeFilter='All';
+const $=id=>document.getElementById(id);
+const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function persist(){localStorage.setItem(KEY,JSON.stringify(entries));render()}
+function render(){const list=entries.filter(e=>activeFilter==='All'||e.category===activeFilter).sort((a,b)=>b.created-a);$('entries').innerHTML=list.length?list.map(e=>`<article class="entry"><div class="meta">${safe(e.category)} · ${new Date(e.created).toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'})}</div><h3>${safe(e.title)}</h3>${e.photo?`<img src="${e.photo}" alt="Journal memory">`:''}<p>${safe(e.body)}</p><div class="entry-actions"><button onclick="editEntry('${e.id}')">Edit</button><button onclick="deleteEntry('${e.id}')">Delete</button></div></article>`).join(''):'<div class="empty">No pages here yet. When you are ready, write the first one.</div>'}
+function openEditor(){ $('editor').classList.add('show'); $('write').scrollIntoView({behavior:'smooth'}); $('title').focus() }
+function resetForm(){ $('entryForm').reset();$('entryId').value=''; }
+$('newEntry').onclick=()=>{resetForm();openEditor()};
+$('cancel').onclick=()=>{$('editor').classList.remove('show');resetForm()};
+$('entryForm').onsubmit=async ev=>{ev.preventDefault();const id=$('entryId').value||crypto.randomUUID();const old=entries.find(e=>e.id===id);let photo=old?.photo||'';const file=$('photo').files[0];if(file){photo=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)})}
+const item={id,title:$('title').value.trim(),category:$('category').value,body:$('bodyText').value.trim(),photo,created:old?.created||Date.now()};entries=entries.filter(e=>e.id!==id);entries.push(item);persist();resetForm();$('editor').classList.remove('show');$('journal').scrollIntoView({behavior:'smooth'})};
+window.editEntry=id=>{const e=entries.find(x=>x.id===id);if(!e)return;$('entryId').value=e.id;$('title').value=e.title;$('category').value=e.category;$('bodyText').value=e.body;openEditor()};
+window.deleteEntry=id=>{if(confirm('Delete this page? / Hapus halaman ini?')){entries=entries.filter(e=>e.id!==id);persist()}};
+document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{activeFilter=b.dataset.filter;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render()});
+render();
+</script></body></html>
